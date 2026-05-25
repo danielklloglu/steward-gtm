@@ -7,6 +7,13 @@ import { ServiceStep } from "@/components/booking/ServiceStep";
 import { StylistStep } from "@/components/booking/StylistStep";
 import type { BookingDraft, Service, Stylist } from "@/lib/types";
 
+const ctaCopy = [
+  { idle: "Select a service", ready: "Continue" },
+  { idle: "Choose a stylist", ready: "Continue" },
+  { idle: "Pick a time", ready: "Continue" },
+  { idle: "Confirm booking", ready: "Confirm booking" },
+];
+
 export default function BookingPage() {
   const [step, setStep] = useState(0);
   const [draft, setDraft] = useState<BookingDraft>({
@@ -17,15 +24,19 @@ export default function BookingPage() {
   });
 
   const canAdvance =
-    (step === 0 && draft.service) ||
-    (step === 1 && draft.stylist) ||
-    (step === 2 && draft.date && draft.time);
+    (step === 0 && !!draft.service) ||
+    (step === 1 && !!draft.stylist) ||
+    (step === 2 && !!draft.date && !!draft.time) ||
+    step === 3;
 
   function next() {
     if (canAdvance && step < 3) setStep(step + 1);
   }
   function back() {
     if (step > 0) setStep(step - 1);
+  }
+  function jumpTo(i: number) {
+    if (i < step) setStep(i);
   }
 
   function pickService(service: Service) {
@@ -35,13 +46,47 @@ export default function BookingPage() {
     setDraft((d) => ({ ...d, stylist }));
   }
 
+  const summaryBits = [
+    draft.service?.name,
+    draft.stylist?.name,
+    draft.date && draft.time ? `${draft.date} · ${draft.time}` : null,
+  ].filter(Boolean) as string[];
+
   return (
     <div className="flex-1 flex flex-col">
-      <section className="px-6 sm:px-10 pt-10 sm:pt-16 pb-6">
-        <Stepper current={step} />
+      <section className="px-6 sm:px-10 pt-12 sm:pt-20 pb-3">
+        <Stepper current={step} onJump={jumpTo} />
       </section>
 
-      <section className="flex-1 px-6 sm:px-10 pb-32">
+      <section className="px-6 sm:px-10 pb-6 min-h-[28px]">
+        <div className="mx-auto max-w-3xl w-full flex items-center justify-center">
+          <AnimatePresence mode="wait">
+            {summaryBits.length > 0 && (
+              <motion.p
+                key={summaryBits.join("|")}
+                initial={{ opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
+                transition={{ duration: 0.25 }}
+                className="text-[12px] tracking-[0.14em] uppercase text-muted text-center"
+              >
+                {summaryBits.map((b, i) => (
+                  <span key={b}>
+                    {i > 0 && (
+                      <span className="mx-3 text-accent-dim">·</span>
+                    )}
+                    <span className={i === summaryBits.length - 1 ? "text-foreground/80" : ""}>
+                      {b}
+                    </span>
+                  </span>
+                ))}
+              </motion.p>
+            )}
+          </AnimatePresence>
+        </div>
+      </section>
+
+      <section className="flex-1 px-6 sm:px-10 pb-40">
         <div className="mx-auto max-w-3xl w-full">
           <AnimatePresence mode="wait">
             <motion.div
@@ -78,8 +123,8 @@ export default function BookingPage() {
         </div>
       </section>
 
-      <div className="sticky bottom-0 border-t border-hairline bg-background/80 backdrop-blur-md">
-        <div className="mx-auto max-w-3xl px-6 sm:px-10 h-20 flex items-center justify-between">
+      <div className="sticky bottom-0 z-30 border-t border-hairline bg-background/95 backdrop-blur-xl">
+        <div className="mx-auto max-w-3xl px-6 sm:px-10 h-20 flex items-center justify-between gap-4">
           <button
             type="button"
             onClick={back}
@@ -93,13 +138,14 @@ export default function BookingPage() {
             type="button"
             onClick={next}
             disabled={!canAdvance}
+            aria-disabled={!canAdvance}
             className={`group relative px-7 py-3 rounded-full text-sm tracking-[0.18em] uppercase transition-all duration-300 ${
               canAdvance
                 ? "bg-accent text-background hover:bg-accent-soft"
-                : "bg-surface text-muted/50 cursor-not-allowed"
+                : "bg-surface text-muted/70 cursor-not-allowed"
             }`}
           >
-            Continue
+            {canAdvance ? ctaCopy[step].ready : ctaCopy[step].idle}
           </button>
         </div>
       </div>

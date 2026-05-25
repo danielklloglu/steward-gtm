@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-40 backdrop-blur-md bg-background/70 border-b border-hairline">
+    <header className="sticky top-0 z-40 backdrop-blur-xl bg-background/90 border-b border-hairline">
       <div className="mx-auto max-w-6xl px-6 sm:px-10 h-16 flex items-center justify-between">
         <Link href="/" className="group flex items-baseline gap-2">
           <span className="font-serif text-2xl tracking-wide text-foreground group-hover:text-accent-soft transition-colors">
