@@ -119,14 +119,14 @@ function buildAvailability(): DaySlots[] {
   // Hardcoded around a fixed reference day so layout is deterministic.
   const base = new Date(2026, 4, 25); // May 25, 2026
   const allTimes = [
-    "9:30",
-    "10:15",
-    "11:00",
-    "12:30",
-    "2:00",
-    "3:15",
-    "4:00",
-    "5:30",
+    "9:30 AM",
+    "10:15 AM",
+    "11:00 AM",
+    "12:30 PM",
+    "2:00 PM",
+    "3:15 PM",
+    "4:00 PM",
+    "5:30 PM",
   ];
   // pseudo-random but stable availability per day index
   const pattern: ("open" | "held" | "taken")[][] = [
