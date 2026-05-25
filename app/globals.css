@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0e0d0b;
+  --surface: #161410;
+  --surface-raised: #1c1915;
+  --foreground: #f2ede4;
+  --muted: #8a8278;
+  --hairline: #2a2722;
+  --accent: #c8a96a;
+  --accent-soft: #d8bf86;
+  --accent-dim: #6e5d3a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-hairline: var(--hairline);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-dim: var(--accent-dim);
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-cormorant);
+}
+
+html,
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+body {
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.font-serif {
+  font-family: var(--font-cormorant), ui-serif, Georgia, serif;
+  font-feature-settings: "liga", "dlig";
+}
+
+.eyebrow {
+  font-size: 0.6875rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.hairline-border {
+  border: 1px solid var(--hairline);
+}
+
+.gold-gradient-text {
+  background: linear-gradient(180deg, #e3cb95 0%, #c8a96a 60%, #a48543 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+::selection {
+  background: rgba(200, 169, 106, 0.25);
+  color: var(--foreground);
+}
