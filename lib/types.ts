@@ -33,10 +33,34 @@ export type BookingDraft = {
   time: string | null;
 };
 
+export type ActivityKind =
+  | "confirmation"
+  | "risk"
+  | "winback"
+  | "fill"
+  | "review"
+  | "supply";
+
 export type ActivityItem = {
   id: string;
-  kind: "confirmation" | "risk" | "winback" | "fill" | "review" | "supply";
+  kind: ActivityKind;
   title: string;
   detail: string;
   timeAgo: string;
+  needsNod?: boolean;
+};
+
+export type UpcomingAppt = {
+  time: string;
+  client: string;
+  service: string;
+  stylist: string;
+  flag?: "first-visit" | "vip" | "review-due";
+};
+
+export type Metric = {
+  label: string;
+  value: string;
+  delta: string;
+  trend: "up" | "flat";
 };

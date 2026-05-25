@@ -1,8 +1,10 @@
 import type {
   ActivityItem,
   DaySlots,
+  Metric,
   Service,
   Stylist,
+  UpcomingAppt,
 } from "./types";
 
 export const services: Service[] = [
@@ -154,21 +156,26 @@ function buildAvailability(): DaySlots[] {
 
 export const availability: DaySlots[] = buildAvailability();
 
+export const owner = {
+  firstName: "Lena",
+  salutation: "Good evening",
+};
+
 export const ownerFeed: ActivityItem[] = [
   {
     id: "a1",
     kind: "confirmation",
     title: "Confirmation sent to Maya R.",
     detail:
-      "Balayage with Noor · Wednesday 2:00 PM. SMS and calendar invite delivered.",
+      "Balayage with Noor · Wednesday, 2:00 PM. SMS and calendar invite delivered.",
     timeAgo: "Just now",
   },
   {
     id: "a2",
     kind: "risk",
-    title: "Flagged: Maya R. has a 70% no-show risk",
+    title: "Maya R. flagged — 70% no-show risk",
     detail:
-      "Two recent late-cancels. Steward scheduled a personal reminder 24h ahead and a soft-confirm at 3h.",
+      "Two late-cancels in the last 90 days. Steward scheduled a personal reminder 24h ahead and a soft-confirm at 3h.",
     timeAgo: "1 min ago",
   },
   {
@@ -176,28 +183,29 @@ export const ownerFeed: ActivityItem[] = [
     kind: "fill",
     title: "Calendar gap closed",
     detail:
-      "Noor had a 3-hour opening on Wednesday afternoon. This booking fills the largest empty block of the week.",
+      "Noor had a 3-hour opening Wednesday afternoon. This booking filled the largest empty block of the week.",
     timeAgo: "1 min ago",
   },
   {
     id: "a4",
     kind: "winback",
-    title: "Win-back queued for 4 clients",
+    title: "Win-back drafted for 4 clients",
     detail:
-      "Haven't booked in 8+ weeks. Personalized notes drafted, sending Friday 10 AM. Awaiting your nod.",
+      "Haven't booked in 8+ weeks. Personal notes ready, scheduled for Friday 10 AM — pending your nod.",
     timeAgo: "12 min ago",
+    needsNod: true,
   },
   {
     id: "a5",
     kind: "supply",
     title: "Reordered Olaplex No. 2",
-    detail: "Stock would have run out next Tuesday. Arriving Thursday.",
+    detail: "Stock would have run out Tuesday. Arriving Thursday.",
     timeAgo: "2 hr ago",
   },
   {
     id: "a6",
     kind: "review",
-    title: "Review request scheduled",
+    title: "Review requests scheduled",
     detail:
       "Three clients from yesterday will receive a one-tap review prompt tomorrow morning.",
     timeAgo: "Earlier today",
@@ -206,11 +214,63 @@ export const ownerFeed: ActivityItem[] = [
 
 export const insight = {
   title: "Tuesdays are quietly underbooked.",
-  body: "Color services on Tuesdays run 38% below the weekly average. Want Steward to test a midweek offer for color clients who haven't visited in 60 days?",
+  body: "Color services on Tuesdays run 38% below the weekly average. A midweek offer for color clients who haven't visited in 60 days could fill 4–6 chairs.",
+  action: "Let Steward draft it",
 };
 
-export const metrics = [
-  { label: "This week's revenue", value: "$8,420", delta: "+12%" },
-  { label: "Slots filled by Steward", value: "9 of 12", delta: "+3" },
-  { label: "Client retention, 90-day", value: "84%", delta: "+4 pts" },
+export const metrics: Metric[] = [
+  {
+    label: "This week's revenue",
+    value: "$8,420",
+    delta: "+12% vs. last week",
+    trend: "up",
+  },
+  {
+    label: "Slots filled by Steward",
+    value: "9 of 12",
+    delta: "3 previously empty",
+    trend: "up",
+  },
+  {
+    label: "Client retention, 90-day",
+    value: "84%",
+    delta: "+4 pts this month",
+    trend: "up",
+  },
+];
+
+export const tomorrow: UpcomingAppt[] = [
+  {
+    time: "9:30 AM",
+    client: "Eleanor Vance",
+    service: "Signature Blowout",
+    stylist: "Iris",
+    flag: "vip",
+  },
+  {
+    time: "10:30 AM",
+    client: "Priya Shah",
+    service: "Single Process Color",
+    stylist: "Noor",
+  },
+  {
+    time: "12:30 PM",
+    client: "James Okafor",
+    service: "Men's Cut",
+    stylist: "Theo",
+    flag: "first-visit",
+  },
+  {
+    time: "2:00 PM",
+    client: "Maya Reyes",
+    service: "Balayage",
+    stylist: "Noor",
+  },
+  {
+    time: "4:00 PM",
+    client: "Sofia Larsen",
+    service: "Keratin Treatment",
+    stylist: "Amara",
+    flag: "review-due",
+  },
 ];

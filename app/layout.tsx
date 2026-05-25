@@ -17,8 +17,12 @@ const cormorant = Cormorant_Garamond({
 });
 
 export const metadata: Metadata = {
-  title: "Elegance Salon",
-  description: "An appointment, beautifully handled.",
+  title: {
+    default: "Elegance Salon — Book",
+    template: "%s",
+  },
+  description:
+    "Book your appointment at Elegance Salon. An experience, beautifully handled.",
 };
 
 export default function RootLayout({
